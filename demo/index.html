@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent operations demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Agent operations demo</h1>
+    <p class="sub"><a href="../">Playbook home</a> · Runs in your browser. The sessions tab uses real counts; the other tabs use sample data.</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="sessions" aria-selected="true">Parallel sessions</button>
+    <button role="tab" data-tab="board" aria-selected="false">Request board</button>
+    <button role="tab" data-tab="tools" aria-selected="false">MCP tool catalog</button>
+    <button role="tab" data-tab="budget" aria-selected="false">Research budget</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-sessions" class="tab">
+    <div class="intro">
+      <p>Every Claude Code session I ran, per day, from the transcripts on my machine (titles removed). Each row is one session; a filled block means it sent or received a message in that 10-minute window. The strip on top counts sessions working at the same time.</p>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="bar">
+      <div class="days" id="days" role="group" aria-label="Day"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="daysum" id="daysum"></div>
+    <div class="lanewrap"><svg id="lanes" role="img" aria-label="Sessions per 10-minute window"></svg></div>
+    <p class="sub" id="sessmethod"></p>
+  </section>
+
+  <section id="tab-board" class="tab" hidden>
+    <div class="intro">
+      <p>How a request moves from the owner's words to production. Start it in its lane, pass QA and security, clear the stale-branch check, then ship it in a release window. Money and server changes wait for the owner's own yes. Two tasks never touch the same core file at once.</p>
+    </div>
+    <div class="bar">
+      <form id="add" class="add">
+        <input id="quote" required maxlength="140" placeholder="Owner's words, kept verbatim" aria-label="Owner request">
+        <select id="module" aria-label="Module"></select>
+        <button type="submit">Add request</button>
+      </form>
+      <div class="release">
+        <span>Live <code id="live"></code></span>
+        <label><input type="checkbox" id="busy" aria-label="Users active now"> users active now</label>
+        <button id="window" class="primary">Run release window</button>
+        <button id="rollback">Roll back</button>
+        <button id="reset" class="quiet">Reset demo</button>
+      </div>
+    </div>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <div class="cols" id="cols"></div>
+    <details class="cancelled"><summary>Cancelled</summary><ul id="cancelled"></ul></details>
+    <h2>Log</h2>
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <section id="tab-tools" class="tab" hidden>
+    <div class="intro">
+      <p>The 68 tools of the remote MCP endpoint, grouped as in the internal reference. Search by name or purpose, or filter by role, cost and read-only.</p>
+    </div>
+    <div class="bar filters">
+      <input id="q" type="search" placeholder="Search tools" aria-label="Search tools">
+      <select id="fgroup" aria-label="Group"><option value="">All groups</option></select>
+      <select id="frole" aria-label="Role"><option value="">Any role</option><option>All</option><option>Manager+</option><option>Superadmin</option></select>
+      <select id="fcost" aria-label="Cost"><option value="">Any cost</option><option value="$0">$0</option><option value="paid">paid</option><option value="sometimes">sometimes paid</option></select>
+      <label><input type="checkbox" id="fro" aria-label="Read-only tools only"> read-only only</label>
+      <span id="count" class="count"></span>
+    </div>
+    <table class="tools">
+      <thead><tr><th>Tool</th><th>Group</th><th>What it does</th><th>Role</th><th>Cost</th><th>Read-only</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <section id="tab-budget" class="tab" hidden>
+    <div class="intro">
+      <p>Dry run of one nightly research run. Change the settings and see the estimate against the daily and monthly caps, as the pipeline does before every paid call. Per-call costs are the design estimates, not invoices.</p>
+    </div>
+    <div class="budget">
+      <form id="bform" class="bform">
+        <label>Hashtags searched <input type="number" id="b-hashtags" min="0" max="30" value="7"></label>
+        <label>Search queries <input type="number" id="b-queries" min="0" max="30" value="4"></label>
+        <label>Accounts Radar judges <input type="number" id="b-cands" min="0" max="500" value="40"></label>
+        <label>Active watched accounts <input type="number" id="b-active" min="0" max="150" value="50"></label>
+        <label>New accounts wanted (max) <input type="number" id="b-new" min="0" max="100" value="20"></label>
+        <label>Cards per run (max) <input type="number" id="b-cards" min="0" max="200" value="40"></label>
+        <label>Ideas per day <input type="number" id="b-ideas" min="0" max="20" value="5"></label>
+        <label>Already spent this month (USD) <input type="number" id="b-month" min="0" max="500" step="0.01" value="1.79"></label>
+      </form>
+      <div id="bout" class="bout"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Portfolio demo. Product names, people and servers are replaced; numbers in the catalog and caps follow the real system on 1 Dec 2026.</footer>
+<script src="data.js"></script>
+<script src="sessions-data.js"></script>
+<script src="app.js"></script>
+<script src="sessions.js"></script>
+</body>
+</html>

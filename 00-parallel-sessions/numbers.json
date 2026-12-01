@@ -1,0 +1,282 @@
+{
+ "generated": "2026-12-01T09:59+07:00",
+ "period": [
+  "2026-11-14",
+  "2026-12-01"
+ ],
+ "totals": {
+  "sessions": 167,
+  "subagents": 779,
+  "kinds": {
+   "owner": 26,
+   "side": 108,
+   "scheduled": 15,
+   "handoff": 18
+  },
+  "tokens_total": 15057489312,
+  "tokens_output": 48711663,
+  "messages": 58658
+ },
+ "peak_overlap": {
+  "n": 15,
+  "at": "2026-11-24T07:21+07:00"
+ },
+ "peak_10min": {
+  "n": 15,
+  "at": "2026-12-01T09:50+07:00"
+ },
+ "days": [
+  {
+   "date": "2026-11-14",
+   "sessions_active": 4,
+   "sessions_started": 4,
+   "side": 0,
+   "scheduled": 0,
+   "subagents": 11,
+   "peak_overlap": 3,
+   "peak_10min": 3,
+   "tokens_total": 145855964,
+   "tokens_output": 772213,
+   "messages": 754
+  },
+  {
+   "date": "2026-11-15",
+   "sessions_active": 3,
+   "sessions_started": 0,
+   "side": 0,
+   "scheduled": 0,
+   "subagents": 3,
+   "peak_overlap": 2,
+   "peak_10min": 3,
+   "tokens_total": 296510220,
+   "tokens_output": 799472,
+   "messages": 944
+  },
+  {
+   "date": "2026-11-16",
+   "sessions_active": 3,
+   "sessions_started": 1,
+   "side": 0,
+   "scheduled": 0,
+   "subagents": 5,
+   "peak_overlap": 3,
+   "peak_10min": 3,
+   "tokens_total": 239093766,
+   "tokens_output": 778490,
+   "messages": 886
+  },
+  {
+   "date": "2026-11-17",
+   "sessions_active": 4,
+   "sessions_started": 1,
+   "side": 0,
+   "scheduled": 0,
+   "subagents": 3,
+   "peak_overlap": 4,
+   "peak_10min": 3,
+   "tokens_total": 121465270,
+   "tokens_output": 429795,
+   "messages": 501
+  },
+  {
+   "date": "2026-11-18",
+   "sessions_active": 6,
+   "sessions_started": 3,
+   "side": 0,
+   "scheduled": 0,
+   "subagents": 2,
+   "peak_overlap": 6,
+   "peak_10min": 4,
+   "tokens_total": 138870572,
+   "tokens_output": 545042,
+   "messages": 642
+  },
+  {
+   "date": "2026-11-19",
+   "sessions_active": 6,
+   "sessions_started": 2,
+   "side": 0,
+   "scheduled": 0,
+   "subagents": 7,
+   "peak_overlap": 6,
+   "peak_10min": 4,
+   "tokens_total": 338577996,
+   "tokens_output": 1218894,
+   "messages": 1013
+  },
+  {
+   "date": "2026-11-20",
+   "sessions_active": 8,
+   "sessions_started": 3,
+   "side": 1,
+   "scheduled": 0,
+   "subagents": 27,
+   "peak_overlap": 7,
+   "peak_10min": 6,
+   "tokens_total": 653775973,
+   "tokens_output": 3205291,
+   "messages": 2375
+  },
+  {
+   "date": "2026-11-21",
+   "sessions_active": 39,
+   "sessions_started": 33,
+   "side": 10,
+   "scheduled": 0,
+   "subagents": 97,
+   "peak_overlap": 13,
+   "peak_10min": 13,
+   "tokens_total": 1804459457,
+   "tokens_output": 7886103,
+   "messages": 8231
+  },
+  {
+   "date": "2026-11-22",
+   "sessions_active": 18,
+   "sessions_started": 10,
+   "side": 10,
+   "scheduled": 0,
+   "subagents": 116,
+   "peak_overlap": 12,
+   "peak_10min": 10,
+   "tokens_total": 1082504393,
+   "tokens_output": 4355359,
+   "messages": 5872
+  },
+  {
+   "date": "2026-11-23",
+   "sessions_active": 15,
+   "sessions_started": 9,
+   "side": 9,
+   "scheduled": 0,
+   "subagents": 102,
+   "peak_overlap": 10,
+   "peak_10min": 6,
+   "tokens_total": 1108869929,
+   "tokens_output": 3536816,
+   "messages": 5125
+  },
+  {
+   "date": "2026-11-24",
+   "sessions_active": 30,
+   "sessions_started": 24,
+   "side": 20,
+   "scheduled": 1,
+   "subagents": 171,
+   "peak_overlap": 15,
+   "peak_10min": 11,
+   "tokens_total": 2347711838,
+   "tokens_output": 7918078,
+   "messages": 10166
+  },
+  {
+   "date": "2026-11-25",
+   "sessions_active": 31,
+   "sessions_started": 22,
+   "side": 19,
+   "scheduled": 2,
+   "subagents": 75,
+   "peak_overlap": 13,
+   "peak_10min": 7,
+   "tokens_total": 1479702781,
+   "tokens_output": 4550009,
+   "messages": 5587
+  },
+  {
+   "date": "2026-11-26",
+   "sessions_active": 20,
+   "sessions_started": 14,
+   "side": 12,
+   "scheduled": 1,
+   "subagents": 18,
+   "peak_overlap": 8,
+   "peak_10min": 5,
+   "tokens_total": 675343490,
+   "tokens_output": 1687207,
+   "messages": 2556
+  },
+  {
+   "date": "2026-11-27",
+   "sessions_active": 22,
+   "sessions_started": 18,
+   "side": 12,
+   "scheduled": 5,
+   "subagents": 71,
+   "peak_overlap": 11,
+   "peak_10min": 6,
+   "tokens_total": 929681631,
+   "tokens_output": 3651811,
+   "messages": 4800
+  },
+  {
+   "date": "2026-11-28",
+   "sessions_active": 13,
+   "sessions_started": 6,
+   "side": 5,
+   "scheduled": 1,
+   "subagents": 21,
+   "peak_overlap": 13,
+   "peak_10min": 7,
+   "tokens_total": 1410175876,
+   "tokens_output": 2721181,
+   "messages": 3428
+  },
+  {
+   "date": "2026-11-29",
+   "sessions_active": 7,
+   "sessions_started": 3,
+   "side": 1,
+   "scheduled": 1,
+   "subagents": 3,
+   "peak_overlap": 12,
+   "peak_10min": 2,
+   "tokens_total": 131022968,
+   "tokens_output": 468737,
+   "messages": 402
+  },
+  {
+   "date": "2026-11-30",
+   "sessions_active": 9,
+   "sessions_started": 4,
+   "side": 0,
+   "scheduled": 3,
+   "subagents": 30,
+   "peak_overlap": 12,
+   "peak_10min": 3,
+   "tokens_total": 513315344,
+   "tokens_output": 1310046,
+   "messages": 1688
+  },
+  {
+   "date": "2026-12-01",
+   "sessions_active": 19,
+   "sessions_started": 10,
+   "side": 9,
+   "scheduled": 1,
+   "subagents": 17,
+   "peak_overlap": 14,
+   "peak_10min": 15,
+   "tokens_total": 1640551844,
+   "tokens_output": 2877119,
+   "messages": 3688
+  }
+ ],
+ "weeks": {
+  "2026-W46": {
+   "sessions": 4,
+   "subagents": 14
+  },
+  "2026-W47": {
+   "sessions": 53,
+   "subagents": 257
+  },
+  "2026-W48": {
+   "sessions": 96,
+   "subagents": 461
+  },
+  "2026-W49": {
+   "sessions": 14,
+   "subagents": 47
+  }
+ }
+}

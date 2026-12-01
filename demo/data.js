@@ -1,0 +1,113 @@
+// Sample data for the demo. Neutral names; no real product, client, person or server.
+// Tool names and groups mirror the real MCP server (68 tools, 1 Dec 2026); descriptions are rewritten.
+
+window.DEMO = {
+  lanes: {
+    server: 'App server + MCP',
+    ui: 'App UI',
+    hub: 'Knowledge hub',
+    ops: 'Ops + content'
+  },
+  // module -> lane, core file, whether the security reviewer must sign off
+  modules: {
+    'Calendar':        { lane: 'server', core: 'server/calendar.js', security: false },
+    'Calendar UI':     { lane: 'ui',     core: 'ui/app.html',        security: false },
+    'Posting':         { lane: 'server', core: 'server/post.js',     security: true },
+    'Render router':   { lane: 'server', core: 'server/gen.js',      security: true },
+    'MCP tools':       { lane: 'server', core: 'server/mcp.js',      security: true },
+    'Library UI':      { lane: 'ui',     core: 'ui/app.html',        security: false },
+    'Hub sign-in':     { lane: 'hub',    core: 'hub/server.js',      security: true },
+    'Hub search':      { lane: 'hub',    core: 'hub/ui.html',        security: false },
+    'Research budget': { lane: 'ops',    core: 'ops/research.env',   security: false, owner: 'money' },
+    'Deploy scripts':  { lane: 'ops',    core: 'ops/deploy.sh',      security: false, owner: 'server' }
+  },
+  requests: [
+    { id: 'R1', quote: 'can the calendar filter by character?', module: 'Calendar', status: 'live', hash: 'a41c09e' },
+    { id: 'R2', quote: 'uploaded videos should go straight into the library', module: 'Library UI', status: 'live', hash: 'a41c09e' },
+    { id: 'R3', quote: 'schedule posts and let me approve them first', module: 'Posting', status: 'progress' },
+    { id: 'R4', quote: 'whatever we build in the app must also be in MCP', module: 'MCP tools', status: 'ready', hash: '7be2d11', qa: true, sec: true, stale: false },
+    { id: 'R5', quote: 'hub search should find manuals by title', module: 'Hub search', status: 'received' },
+    { id: 'R6', quote: 'raise the research budget to $5 a day', module: 'Research budget', status: 'received' },
+    { id: 'R7', quote: 'skip that one, not needed', module: 'Calendar UI', status: 'cancelled' }
+  ],
+  live: { app: 'a41c09e', hub: '3f0b7c2' },
+
+  tools: [
+    // group, name, what, role, cost, readOnly
+    ['Render', 'generate_image', 'One image from a prompt or preset; waits up to 45 s', 'All', 'paid', false],
+    ['Render', 'generate_video', 'Image-to-video from a first frame; captions and logo burned in by the server', 'All', 'paid', false],
+    ['Render', 'get_job', 'Status of a render or ffmpeg job: URL, cost, ETA, moderation reason', 'All', '$0', true],
+    ['Render', 'cancel_job', 'Cancel a queued render, money back; a started render returns 409', 'All', '$0', false],
+    ['Render', 'list_models', 'Active models with price, durations, resolutions', 'All', '$0', true],
+    ['Presets', 'list_presets', 'Presets with slots, ratio, duration, usage count, cover', 'All', '$0', true],
+    ['Presets', 'set_preset_cover', 'Use a library item as a preset example', 'Superadmin', '$0', false],
+    ['Presets', 'clear_preset_cover', 'Remove a preset example', 'Superadmin', '$0', false],
+    ['Characters & dialogues', 'list_characters', 'Characters: name, language, voice, speaking style, photo', 'All', '$0', true],
+    ['Characters & dialogues', 'create_character', 'Add a character with a main photo', 'All', '$0', false],
+    ['Characters & dialogues', 'list_dialogs', 'Master dialogues with caption settings and mode', 'All', '$0', true],
+    ['Characters & dialogues', 'create_dialog', 'Add a master dialogue (single or multi-shot)', 'All', '$0', false],
+    ['Characters & dialogues', 'update_dialog', 'Change only the fields sent; old videos keep their lines', 'All', '$0', false],
+    ['Characters & dialogues', 'delete_dialog', 'Delete a master dialogue', 'All', '$0', false],
+    ['Calendar', 'list_calendar', 'Slots of one month', 'Manager+', '$0', true],
+    ['Calendar', 'get_slot', 'One slot with its takes and edit runs', 'Manager+', '$0', true],
+    ['Calendar', 'update_slot', 'Edit a slot; a version field refuses writes over another change', 'Manager+', '$0', false],
+    ['Calendar', 'generate_slot', 'Render the slot video; max 5 per slot', 'Manager+', 'paid', false],
+    ['Calendar', 'use_take', 'Pick the take to post', 'Manager+', '$0', false],
+    ['Calendar', 'apply_edit_plan', 'Quote, then run the edit plan on a take', 'Manager+', 'sometimes', false],
+    ['Calendar', 'mark_posted', 'Mark a slot posted outside the app', 'Manager+', '$0', false],
+    ['Library & edits', 'list_library', 'Library items with cost and source transaction', 'All', '$0', true],
+    ['Library & edits', 'list_edits', 'Every edit made from one transaction', 'All', '$0', true],
+    ['Library & edits', 'stitch_videos', 'Join 2 to 10 videos into a new item', 'All', '$0', false],
+    ['Library & edits', 'finish_video', 'Burn captions, logo, watermark again from the raw file', 'All', '$0', false],
+    ['Library & edits', 'last_frame', 'Last frame as JPEG for the next shot', 'All', '$0', false],
+    ['Library & edits', 'edit_video', 'Edit plan: B-roll, punch-in, freeze, CTA, sound effects', 'All', 'sometimes', false],
+    ['Library & edits', 'get_edit_run', 'Status of an edit run', 'All', '$0', true],
+    ['Library & edits', 'get_caption_times', 'When each caption line is spoken', 'All', '$0', true],
+    ['Library & edits', 'list_sfx', 'Catalog of 24 sound effects', 'All', '$0', true],
+    ['Library & edits', 'delete_library_item', 'Delete an item and unused files; cannot be undone', 'Superadmin', '$0', false],
+    ['Social & posting', 'list_social_accounts', 'Connected accounts, never tokens', 'Manager+', '$0', true],
+    ['Social & posting', 'post_video', 'Post now or at a time to one account (public)', 'Manager+', '$0', false],
+    ['Social & posting', 'get_post', 'Status of a post', 'Manager+', '$0', true],
+    ['Social & posting', 'list_scheduled', 'Scheduled posts and the approval queue', 'Manager+', '$0', true],
+    ['Social & posting', 'approve_post', 'Approve scheduled posts', 'Superadmin', '$0', false],
+    ['Social & posting', 'reject_post', 'Reject scheduled posts', 'Superadmin', '$0', false],
+    ['Social & posting', 'update_scheduled', 'Change a waiting post', 'Superadmin', '$0', false],
+    ['Social & posting', 'write_post_caption', 'Draft a caption for a post with the LLM', 'Manager+', '$0', false],
+    ['Social & posting', 'set_post_caption', 'Save a caption on a library item', 'Manager+', '$0', false],
+    ['Social & posting', 'get_social_growth', 'Followers per platform and day', 'Manager+', '$0', true],
+    ['Social & posting', 'get_distribution_report', 'Views and engagement per account and post, with render cost', 'Manager+', '$0', true],
+    ['Reports', 'get_usage', 'Spend today and this month plus the daily cap', 'All', '$0', true],
+    ['Reports', 'get_cost_report', 'Cost per vendor and module (estimates)', 'Superadmin', '$0', true],
+    ['Reports', 'get_api_key_report', 'Key state per vendor, balance, usage; never a key value', 'Superadmin', '$0', true],
+    ['Reports', 'get_connections', 'Service and token status, 5-minute cache', 'Superadmin', '$0', true],
+    ['Reports', 'list_hub_refs', 'References approved in the knowledge hub and where they went', 'Superadmin', '$0', true],
+    ['Research', 'get_scout_status', 'Pipeline status, caps, spend today, credits left', 'Superadmin', '$0', true],
+    ['Research', 'list_scout_watch', 'Watched accounts', 'Superadmin', '$0', true],
+    ['Research', 'update_scout_watch', 'Add, change or remove a watched account (no vendor call)', 'Superadmin', '$0', false],
+    ['Research', 'list_scout_candidates', 'Accounts not yet judged', 'Superadmin', '$0', true],
+    ['Research', 'list_scout_hits', 'Hit reels of the last 7 days', 'Superadmin', '$0', true],
+    ['Research', 'list_knowledge_cards', 'Knowledge cards per cluster', 'Superadmin', '$0', true],
+    ['Research', 'list_scout_ideas', 'Daily script ideas', 'Superadmin', '$0', true],
+    ['Research', 'rate_scout_idea', 'Thumbs up or down on an idea', 'Manager+', '$0', false],
+    ['Research', 'add_scout_idea_to_calendar', 'Idea to dialogue + planned slot, no render', 'Manager+', '$0', false],
+    ['Research', 'run_scout', 'Start a run; dry run first gives the estimate', 'Superadmin', 'sometimes', false],
+    ['Research', 'list_scout_runs', 'Run history with steps and warnings', 'Superadmin', '$0', true],
+    ['Research', 'get_scout_report', 'One run, or a dashboard of N days', 'Superadmin', '$0', true],
+    ['Research', 'list_radar_log', 'Per-account log with result, reason and cost', 'Superadmin', '$0', true],
+    ['Research', 'list_scout_messages', 'Agent message board', 'Superadmin', '$0', true],
+    ['Research', 'list_scout_brain', 'Brain items: slang, jokes, hooks, formats', 'Superadmin', '$0', true],
+    ['Research', 'update_scout_brain', 'Flag a brain item ok, rude or restricted', 'Superadmin', '$0', false],
+    ['Research', 'import_scout_data', 'Import a watchlist or reports; dry run first', 'Superadmin', '$0', false],
+    ['Upload', 'upload_image', 'Put an image into the library', 'All', '$0', false],
+    ['Upload', 'upload_video', 'Put a finished video into the library', 'All', '$0', false],
+    ['Upload', 'upload_audio', 'Put a song or voice file into the library', 'All', '$0', false],
+    ['Upload', 'get_upload', 'Status of an upload', 'All', '$0', true]
+  ],
+
+  // Research pipeline: caps (USD) and expected cost per call, from the design docs
+  research: {
+    caps: { scrapeDay: 1, llmDay: 3.5, month: 120 },
+    usdPerCredit: 0.00188,
+    perCall: { score: 0.09, card: 0.05, brain: 0.35, idea: 0.31 }
+  }
+};

@@ -63,12 +63,12 @@ Counted on 1 Dec 2026 at about 10:00 WIB from the transcripts on my machine, per
 |---|---|
 | Sessions in the period | 167: 108 started by another session, 26 typed by me, 18 started from a hand-over note, 15 scheduled-task runs |
 | Subagent runs | 779 |
-| Most sessions working at the same time | 15, in the 10 minutes from 09:50 WIB on 1 Dec. Earlier peak: 13 at 20:00 on 21 Nov |
+| Most sessions working at the same time | 15, in the 10 minutes from 09:50 WIB on 1 Dec. By overlapping session spans the peak is also 15, at 07:21 WIB on 24 Nov |
 | Sessions active per day | 20.3 on average from 21 Nov (team setup) to 1 Dec; highest 39 on 21 Nov |
 | Subagent runs per day | 65.5 on average over the same 11 days; highest 171 on 24 Nov |
 | Sessions and subagent runs per week | 23–29 Nov: 96 sessions, 461 subagent runs. 16–22 Nov: 53 and 257 |
 | Requests logged per week | 35 request files dated 24–27 Nov (the board started on 24 Nov) |
-| Tokens | 15.0 billion processed in total, most of it cache reads; 48.7 million output tokens; 58,633 model replies |
+| Tokens | 15.0 billion processed in total, most of it cache reads; 48.7 million output tokens; 58,658 model replies |
 | Cost of all of this | A flat Claude subscription, $200 a month |
 
 Per day:

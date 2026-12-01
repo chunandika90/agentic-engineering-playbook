@@ -19,6 +19,17 @@
   .work h3 { margin: 4px 0 6px; font-size: 17px; }
   .work p { margin: 0 0 10px; color: var(--body); }
   .work .links { display: flex; gap: 16px; font-size: 13px; }
+  .work { display: flex; flex-direction: column; }
+  .work .thumb { display: block; margin: -16px -18px 14px; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; overflow: hidden; background: #0b0d12; aspect-ratio: 16 / 9; }
+  .work.first .thumb { aspect-ratio: 21 / 8; }
+  .work .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .2s; }
+  .work .thumb:hover img { transform: scale(1.02); }
+  .work .thumb.svg { background: #f6f7f9; }
+  .work .thumb.svg img { object-fit: cover; object-position: top center; padding: 0; }
+  .work h3 a { color: inherit; text-decoration: none; }
+  .work h3 a:hover { color: var(--accent); }
+  .work .links { margin-top: auto; align-items: center; }
+  .work .btn { background: var(--accent); color: #1a0d05; font-weight: 700; padding: 6px 12px; border-radius: 6px; text-decoration: none; }
   .flow { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
   .flow img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
   .home ul { color: var(--body); padding-left: 18px; }
@@ -51,40 +62,46 @@
   <h2>Works</h2>
   <div class="works">
     <div class="work first">
+      <a class="thumb" href="demo/index.html#sessions" aria-label="Parallel sessions per day"><img src="demo/screenshots/03-sessions-21nov.jpg" alt="Parallel sessions per day" loading="lazy"></a>
       <div class="n">00</div>
-      <h3>Running 15 Claude Code sessions at once</h3>
+      <h3><a href="demo/index.html#sessions">Running 15 Claude Code sessions at once</a></h3>
       <p>Lead, side sessions, subagents and scheduled tasks; per-day counts with the script that produces them; what I do while sessions run.</p>
-      <div class="links"><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/00-parallel-sessions">Read</a><a href="demo/index.html#sessions">Demo: parallel sessions per day</a></div>
+      <div class="links"><a class="btn" href="demo/index.html#sessions">Open demo →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/00-parallel-sessions">Read the write-up</a></div>
     </div>
-    <div class="work">
+    <div class="work ">
+      <a class="thumb" href="demo/index.html#board" aria-label="Request board"><img src="demo/screenshots/04-board.jpg" alt="Request board" loading="lazy"></a>
       <div class="n">01</div>
-      <h3>A team of 22 agents with one lead</h3>
+      <h3><a href="demo/index.html#board">A team of 22 agents with one lead</a></h3>
       <p>Role briefs, four lanes, one request board, two release windows, triage of findings.</p>
-      <div class="links"><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/01-agent-team">Read</a><a href="demo/index.html#board">Demo: request board</a></div>
+      <div class="links"><a class="btn" href="demo/index.html#board">Open demo →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/01-agent-team">Read the write-up</a></div>
     </div>
-    <div class="work">
+    <div class="work ">
+      <a class="thumb" href="demo/index.html#tools" aria-label="Tool catalog"><img src="demo/screenshots/05-mcp-catalog.jpg" alt="Tool catalog" loading="lazy"></a>
       <div class="n">02</div>
-      <h3>MCP server</h3>
-      <p>68 tools so agents use the app with the same roles, cost caps and rules as people.</p>
-      <div class="links"><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/02-mcp-server">Read</a><a href="demo/index.html#tools">Demo: tool catalog</a></div>
+      <h3><a href="demo/index.html#tools">MCP server</a></h3>
+      <p>68 tools so agents use the app with the same roles, cost caps and rules as people. Runnable sample code: <a href="https://github.com/chunandika90/mcp-server-demo">mcp-server-demo</a>.</p>
+      <div class="links"><a class="btn" href="demo/index.html#tools">Open demo →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/02-mcp-server">Read the write-up</a></div>
     </div>
-    <div class="work">
+    <div class="work ">
+      <a class="thumb svg" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline" aria-label="Release flow"><img src="03-release-pipeline/flow.svg" alt="Release flow" loading="lazy"></a>
       <div class="n">03</div>
-      <h3>Release pipeline and rollback</h3>
+      <h3><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">Release pipeline and rollback</a></h3>
       <p>Stale-branch check against the live container, a release script that never deploys, rollback points.</p>
-      <div class="links"><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">Read</a><a href="demo/index.html#board">Demo: release window</a></div>
+      <div class="links"><a class="btn" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">See the flow →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">Read the write-up</a></div>
     </div>
-    <div class="work">
+    <div class="work ">
+      <a class="thumb" href="demo/index.html#budget" aria-label="Budget dry run"><img src="demo/screenshots/06-budget-capped.jpg" alt="Budget dry run" loading="lazy"></a>
       <div class="n">04</div>
-      <h3>Content research pipeline</h3>
+      <h3><a href="demo/index.html#budget">Content research pipeline</a></h3>
       <p>Nightly agents turn trending reels into ideas with the Batch API; 7 days cost $1.79.</p>
-      <div class="links"><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/04-content-research-pipeline">Read</a><a href="demo/index.html#budget">Demo: budget dry run</a></div>
+      <div class="links"><a class="btn" href="demo/index.html#budget">Open demo →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/04-content-research-pipeline">Read the write-up</a></div>
     </div>
-    <div class="work">
+    <div class="work ">
+      <a class="thumb svg" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations" aria-label="Scheduled tasks flow"><img src="05-scheduled-automations/flow.svg" alt="Scheduled tasks flow" loading="lazy"></a>
       <div class="n">05</div>
-      <h3>Scheduled agent tasks</h3>
+      <h3><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">Scheduled agent tasks</a></h3>
       <p>Daily LinkedIn draft, weekly vendor price check, nightly test confirmation.</p>
-      <div class="links"><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">Read</a></div>
+      <div class="links"><a class="btn" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">See the flow →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">Read the write-up</a></div>
     </div>
   </div>
 </div>

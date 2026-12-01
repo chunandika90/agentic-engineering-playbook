@@ -1,6 +1,6 @@
 # Running 15 Claude Code sessions at once without losing context
 
-From 14 Nov to 1 Dec 2026 I ran 167 Claude Code sessions and 779 subagent runs to build and operate two production web apps, a content team, and my own job search. In the busiest 10 minutes, 15 sessions were working at the same time.
+From 14 Nov to 1 Dec 2026 I ran 167 Claude Code sessions and 779 subagent runs to build and operate two production web apps and a content team. In the busiest 10 minutes, 15 sessions were working at the same time.
 
 Live demo: [open it](../demo/index.html#sessions), tab "Parallel sessions": a swimlane of every session per day, built from the real numbers (session titles removed).
 
@@ -44,16 +44,14 @@ Static image of this diagram: [flow.svg](flow.svg). A brief holds the goal, file
 | Scheduled tasks (15 runs) | Daily LinkedIn draft at 07:00, weekly price check, nightly test confirmation, release reminders | Each brief has a guard ("already done today? stop") and writes a file first |
 | Reports saved to files | Every agent report is written to disk before it is summarised | A session that breaks off loses its chat, not its work |
 
-### A real example: today (1 Dec 2026)
+### A real example: five deliverables at once (1 Dec 2026)
 
-I asked for portfolio material in five fields for one job application. The lead session:
+I asked for portfolio material in five fields at once. The lead session:
 
 1. Wrote one shared rules file (no brand names, numbers only from real data, nothing pushed until I approve).
 2. Opened five side sessions in parallel, one per field, each in its own folder, each with a short brief pointing at that rules file.
 3. When I added a rule mid-way ("every work must actually run when shown"), it added a section to the rules file and sent one message to each of the five sessions. Each session read the file and added a working demo.
 4. Each session reports back in 400 characters plus its files; the lead collects them for my review. Nothing is pushed until I say so.
-
-This page was written by one of those five sessions.
 
 ## Numbers
 
@@ -68,7 +66,6 @@ Counted on 1 Dec 2026 at about 10:00 WIB from the transcripts on my machine, per
 | Subagent runs per day | 65.5 on average over the same 11 days; highest 171 on 24 Nov |
 | Sessions and subagent runs per week | 23–29 Nov: 96 sessions, 461 subagent runs. 16–22 Nov: 53 and 257 |
 | Requests logged per week | 35 request files dated 24–27 Nov (the board started on 24 Nov) |
-| Tokens | 15.0 billion processed in total, most of it cache reads; 48.7 million output tokens; 58,658 model replies |
 | Cost of all of this | A flat Claude subscription, $200 a month |
 
 Per day:

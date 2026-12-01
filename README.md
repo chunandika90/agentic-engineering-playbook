@@ -1,6 +1,8 @@
 # Agentic engineering playbook
 
-167 Claude Code sessions and 779 subagent runs in 18 days (14 Nov – 1 Dec 2026), up to 15 working at the same time, to build and run two production web apps and a content team. One person, a flat $200/month Claude subscription.
+Parallel AI agents kept overwriting each other's work: two sessions edited the same UI file, a stale branch nearly replaced live code, and two sessions got different answers from me to the same question. This repo is the setup that stopped it, for one person running two production web apps and a content team: a lead session, written briefs, four work lanes, one request board and a decision log.
+
+Period 14 Nov – 1 Dec 2026: 167 sessions, up to 15 at once, on a flat $200/month Claude plan.
 
 This repo shows how the work is split so the sessions do not collide or lose context, the numbers behind it (with the script that counts them), and working demos.
 

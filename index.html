@@ -5,54 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic engineering playbook</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="demo/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-  .home { max-width: 1080px; margin: 0 auto; padding: 48px 28px 40px; }
-  .home h1 { font-size: 40px; line-height: 1.1; letter-spacing: -.02em; max-width: 820px; }
-  .home h1 span { color: var(--accent); }
-  .lead { font-size: 17px; color: var(--body); max-width: 760px; margin: 16px 0 28px; }
-  .home h2 { font-size: 18px; margin: 40px 0 12px; }
-  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .work { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
-  .work.first { grid-column: 1 / -1; border-color: var(--accent); }
-  .work .n { color: var(--accent); font-weight: 700; font-size: 13px; }
-  .work h3 { margin: 4px 0 6px; font-size: 17px; }
-  .work p { margin: 0 0 10px; color: var(--body); }
-  .work .links { display: flex; gap: 16px; font-size: 13px; }
-  .work { display: flex; flex-direction: column; }
-  .work .thumb { display: block; margin: -16px -18px 14px; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; overflow: hidden; background: #0b0d12; aspect-ratio: 16 / 9; }
-  .work.first .thumb { aspect-ratio: 21 / 8; }
-  .work .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .2s; }
-  .work .thumb:hover img { transform: scale(1.02); }
-  .work .thumb.svg { background: #f6f7f9; }
-  .work .thumb.svg img { object-fit: cover; object-position: top center; padding: 0; }
-  .work h3 a { color: inherit; text-decoration: none; }
-  .work h3 a:hover { color: var(--accent); }
-  .work .links { margin-top: auto; align-items: center; }
-  .work .btn { background: var(--accent); color: #1a0d05; font-weight: 700; padding: 6px 12px; border-radius: 6px; text-decoration: none; }
-  .flow { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
-  .flow img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
-  .home ul { color: var(--body); padding-left: 18px; }
-  .home li { margin: 6px 0; }
-  @media (max-width: 800px) { .works { grid-template-columns: 1fr; } .home h1 { font-size: 30px; } }
+:root{--paper:#fdfdfb;--ink:#27358f;--ink-soft:#5d68aa;--rule:#c9cde6;--pink:#f3d3da;--yellow:#f5e7a1;--stamp:#c23b32}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--stamp);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 48px}
+.kicker{font-size:16px;font-weight:600;color:var(--ink-soft)}
+.kicker a{color:var(--ink-soft)}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.08;font-weight:800;margin-top:10px;letter-spacing:-.015em;max-width:22ch}
+.lead{font-size:18px;margin-top:16px;max-width:44em}
+h2{font-size:28px;font-weight:800;margin:52px 0 16px;padding-top:16px;border-top:2px solid var(--ink);letter-spacing:-.01em}
+.dm{font-family:"DotGothic16",ui-monospace,monospace;font-weight:400;color:#2b2f3a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:32px}
+.stat{border-top:1px solid var(--rule);padding-top:10px}
+.stat b{display:block;font-size:30px}
+.stat span{font-size:14px;color:var(--ink-soft);display:block;margin-top:2px}
+.flow{background:#fff;border:1.5px solid var(--ink);border-radius:3px;padding:16px}
+.flow img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+.rules{list-style:none;margin-top:16px;max-width:52em}
+.rules li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.btn{display:inline-block;color:#fff;background:var(--ink);font-weight:600;text-decoration:none;border-radius:4px;padding:10px 16px;font-size:15px}
+.btn:hover{background:#1c2770}
+.links{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:15px;font-weight:600}
+.n{font-size:18px;display:block}
+.featured{position:relative;margin:0 18px 18px 0}
+.featured::before,.featured::after{content:"";position:absolute;inset:0;border-radius:3px}
+.featured::before{background:var(--yellow);transform:translate(18px,18px)}
+.featured::after{background:var(--pink);transform:translate(9px,9px)}
+.form{position:relative;z-index:1;background:#fff;border:1.5px solid var(--ink);border-radius:3px;padding:22px 24px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.form h3{font-size:26px;line-height:1.15;font-weight:800;margin-top:4px}
+.form p{margin-top:10px}
+.thumb{display:block;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:#fff}
+.thumb img{display:block;width:100%;height:auto}
+.ledger{margin-top:36px}
+.row{display:grid;grid-template-columns:220px 1fr 190px;gap:24px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
+.row:first-child{border-top:1px solid var(--rule)}
+.row .thumb{aspect-ratio:16/10}
+.row .thumb img{height:100%;object-fit:cover;object-position:top left}
+.row .thumb.svg img{object-position:top center}
+.row h3{font-size:20px;font-weight:800;line-height:1.25;margin-top:2px}
+.row h3 a{text-decoration:none}
+.row h3 a:hover{text-decoration:underline}
+.row p{margin-top:4px;font-size:16px}
+.row .links{flex-direction:column;align-items:flex-start;margin-top:0}
+footer{margin-top:52px;padding-top:16px;border-top:2px solid var(--ink);font-size:15px;color:var(--ink-soft)}
+footer a{color:var(--ink)}
+@media (max-width:900px){
+  .form{grid-template-columns:1fr;gap:18px}
+  .row{grid-template-columns:160px 1fr}
+  .row .links{grid-column:2;flex-direction:row;align-items:center}
+}
+@media (max-width:520px){
+  .wrap{padding:28px 16px 40px}
+  .form{padding:18px 16px}
+  .form h3{font-size:22px}
+  .row{grid-template-columns:1fr;gap:12px}
+  .row .links{grid-column:1}
+  .stat b{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="home">
-  <h1>Parallel AI agents kept overwriting each other's work. <span>This is the setup that stopped it.</span></h1>
+<main class="wrap">
+  <div class="kicker"><a href="https://chunandika90.github.io/">Andika</a>, agentic engineering playbook</div>
+  <h1>Parallel AI agents kept overwriting each other's work. This is the setup that stopped it.</h1>
   <p class="lead">Two sessions edited the same UI file, a stale branch nearly replaced live code, and two sessions got different answers from me to the same question. The fix: a lead session, written briefs, four work lanes, one request board and a decision log. With it, one person ran two production web apps and a content team: 167 sessions in 18 days, up to 15 at once, on a flat $200/month plan. Product, client and people names are replaced.</p>
 
-  <div class="tiles">
-    <div class="tile"><b>167</b><span>sessions, 14 Nov – 1 Dec 2026</span></div>
-    <div class="tile"><b>108</b><span>opened by another session</span></div>
-    <div class="tile"><b>15</b><span>working in the same 10 minutes</span></div>
-    <div class="tile"><b>20.3</b><span>sessions active per day since 21 Nov</span></div>
-    <div class="tile"><b>779</b><span>subagent runs</span></div>
+  <div class="stats">
+    <div class="stat"><b class="dm">167</b><span>sessions, 14 Nov – 1 Dec 2026</span></div>
+    <div class="stat"><b class="dm">108</b><span>opened by another session</span></div>
+    <div class="stat"><b class="dm">15</b><span>working in the same 10 minutes</span></div>
+    <div class="stat"><b class="dm">20.3</b><span>sessions active per day since 21 Nov</span></div>
+    <div class="stat"><b class="dm">779</b><span>subagent runs</span></div>
   </div>
 
   <h2>How the work is split</h2>
-  <div class="flow"><img src="00-parallel-sessions/flow-dark.svg" alt="Owner sends a one-line request to the lead session; the lead logs it on the request board, reads the decision log, and briefs side sessions A, B and C; side sessions use subagents and report back; scheduled tasks report to the owner; the owner decides releases, money and posting."></div>
-  <ul>
+  <div class="flow"><img src="00-parallel-sessions/flow.svg" alt="Owner sends a one-line request to the lead session; the lead logs it on the request board, reads the decision log, and briefs side sessions A, B and C; side sessions use subagents and report back; scheduled tasks report to the owner; the owner decides releases, money and posting."></div>
+  <ul class="rules">
     <li>The lead session logs every request with my words verbatim and opens one side session per task, with a brief and one shared rules file.</li>
     <li>Context lives in files: request board, decision log, hand-over notes, saved agent reports.</li>
     <li>Four lanes own the files; two sessions never edit the same core file.</li>
@@ -60,51 +96,47 @@
   </ul>
 
   <h2>Works</h2>
-  <div class="works">
-    <div class="work first">
+  <div class="featured">
+    <div class="form">
+      <div>
+        <span class="n dm">00</span>
+        <h3><a href="demo/index.html#sessions">Running 15 Claude Code sessions at once</a></h3>
+        <p>Lead, side sessions, subagents and scheduled tasks; per-day counts with the script that produces them; what I do while sessions run.</p>
+        <div class="links"><a class="btn" href="demo/index.html#sessions">Open demo</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/00-parallel-sessions">Read the write-up</a></div>
+      </div>
       <a class="thumb" href="demo/index.html#sessions" aria-label="Parallel sessions per day"><img src="demo/screenshots/03-sessions-21nov.jpg" alt="Parallel sessions per day" loading="lazy"></a>
-      <div class="n">00</div>
-      <h3><a href="demo/index.html#sessions">Running 15 Claude Code sessions at once</a></h3>
-      <p>Lead, side sessions, subagents and scheduled tasks; per-day counts with the script that produces them; what I do while sessions run.</p>
-      <div class="links"><a class="btn" href="demo/index.html#sessions">Open demo →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/00-parallel-sessions">Read the write-up</a></div>
-    </div>
-    <div class="work ">
-      <a class="thumb" href="demo/index.html#board" aria-label="Request board"><img src="demo/screenshots/04-board.jpg" alt="Request board" loading="lazy"></a>
-      <div class="n">01</div>
-      <h3><a href="demo/index.html#board">A team of 22 agents with one lead</a></h3>
-      <p>Role briefs, four lanes, one request board, two release windows, triage of findings.</p>
-      <div class="links"><a class="btn" href="demo/index.html#board">Open demo →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/01-agent-team">Read the write-up</a></div>
-    </div>
-    <div class="work ">
-      <a class="thumb" href="demo/index.html#tools" aria-label="Tool catalog"><img src="demo/screenshots/05-mcp-catalog.jpg" alt="Tool catalog" loading="lazy"></a>
-      <div class="n">02</div>
-      <h3><a href="demo/index.html#tools">MCP server</a></h3>
-      <p>68 tools so agents use the app with the same roles, cost caps and rules as people. Runnable sample code: <a href="https://github.com/chunandika90/mcp-server-demo">mcp-server-demo</a>.</p>
-      <div class="links"><a class="btn" href="demo/index.html#tools">Open demo →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/02-mcp-server">Read the write-up</a></div>
-    </div>
-    <div class="work ">
-      <a class="thumb svg" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline" aria-label="Release flow"><img src="03-release-pipeline/flow.svg" alt="Release flow" loading="lazy"></a>
-      <div class="n">03</div>
-      <h3><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">Release pipeline and rollback</a></h3>
-      <p>Stale-branch check against the live container, a release script that never deploys, rollback points.</p>
-      <div class="links"><a class="btn" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">See the flow →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">Read the write-up</a></div>
-    </div>
-    <div class="work ">
-      <a class="thumb" href="demo/index.html#budget" aria-label="Budget dry run"><img src="demo/screenshots/06-budget-capped.jpg" alt="Budget dry run" loading="lazy"></a>
-      <div class="n">04</div>
-      <h3><a href="demo/index.html#budget">Content research pipeline</a></h3>
-      <p>Nightly agents turn trending reels into ideas with the Batch API; 7 days cost $1.79.</p>
-      <div class="links"><a class="btn" href="demo/index.html#budget">Open demo →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/04-content-research-pipeline">Read the write-up</a></div>
-    </div>
-    <div class="work ">
-      <a class="thumb svg" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations" aria-label="Scheduled tasks flow"><img src="05-scheduled-automations/flow.svg" alt="Scheduled tasks flow" loading="lazy"></a>
-      <div class="n">05</div>
-      <h3><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">Scheduled agent tasks</a></h3>
-      <p>Daily LinkedIn draft, weekly vendor price check, nightly test confirmation.</p>
-      <div class="links"><a class="btn" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">See the flow →</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">Read the write-up</a></div>
     </div>
   </div>
-</div>
-<footer class="foot">Numbers counted 1 Dec 2026 from local Claude Code transcripts with <a href="00-parallel-sessions/count_sessions.py">count_sessions.py</a>. Source: <a href="https://github.com/chunandika90/agentic-engineering-playbook">github.com/chunandika90/agentic-engineering-playbook</a>.</footer>
+
+  <div class="ledger">
+    <div class="row">
+      <a class="thumb" href="demo/index.html#board" aria-label="Request board"><img src="demo/screenshots/04-board.jpg" alt="Request board" loading="lazy"></a>
+      <div><span class="n dm">01</span><h3><a href="demo/index.html#board">A team of 22 agents with one lead</a></h3><p>Role briefs, four lanes, one request board, two release windows, triage of findings.</p></div>
+      <div class="links"><a class="btn" href="demo/index.html#board">Open demo</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/01-agent-team">Read the write-up</a></div>
+    </div>
+    <div class="row">
+      <a class="thumb" href="demo/index.html#tools" aria-label="Tool catalog"><img src="demo/screenshots/05-mcp-catalog.jpg" alt="Tool catalog" loading="lazy"></a>
+      <div><span class="n dm">02</span><h3><a href="demo/index.html#tools">MCP server</a></h3><p>68 tools so agents use the app with the same roles, cost caps and rules as people. Runnable sample code: <a href="https://github.com/chunandika90/mcp-server-demo">mcp-server-demo</a>.</p></div>
+      <div class="links"><a class="btn" href="demo/index.html#tools">Open demo</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/02-mcp-server">Read the write-up</a></div>
+    </div>
+    <div class="row">
+      <a class="thumb svg" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline" aria-label="Release flow"><img src="03-release-pipeline/flow.svg" alt="Release flow" loading="lazy"></a>
+      <div><span class="n dm">03</span><h3><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">Release pipeline and rollback</a></h3><p>Stale-branch check against the live container, a release script that never deploys, rollback points.</p></div>
+      <div class="links"><a class="btn" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">See the flow</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/03-release-pipeline">Read the write-up</a></div>
+    </div>
+    <div class="row">
+      <a class="thumb" href="demo/index.html#budget" aria-label="Budget dry run"><img src="demo/screenshots/06-budget-capped.jpg" alt="Budget dry run" loading="lazy"></a>
+      <div><span class="n dm">04</span><h3><a href="demo/index.html#budget">Content research pipeline</a></h3><p>Nightly agents turn trending reels into ideas with the Batch API; 7 days cost $1.79.</p></div>
+      <div class="links"><a class="btn" href="demo/index.html#budget">Open demo</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/04-content-research-pipeline">Read the write-up</a></div>
+    </div>
+    <div class="row">
+      <a class="thumb svg" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations" aria-label="Scheduled tasks flow"><img src="05-scheduled-automations/flow.svg" alt="Scheduled tasks flow" loading="lazy"></a>
+      <div><span class="n dm">05</span><h3><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">Scheduled agent tasks</a></h3><p>Daily LinkedIn draft, weekly vendor price check, nightly test confirmation.</p></div>
+      <div class="links"><a class="btn" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">See the flow</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/05-scheduled-automations">Read the write-up</a></div>
+    </div>
+  </div>
+
+  <footer>Numbers counted 1 Dec 2026 from local Claude Code transcripts with <a href="00-parallel-sessions/count_sessions.py">count_sessions.py</a>. Source: <a href="https://github.com/chunandika90/agentic-engineering-playbook">github.com/chunandika90/agentic-engineering-playbook</a>.</footer>
+</main>
 </body>
 </html>

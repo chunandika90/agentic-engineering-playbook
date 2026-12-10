@@ -1,0 +1,214 @@
+{
+ "footer": "IT & Product Manager \u00b7 Jakarta",
+ "frames": [
+  {
+   "type": "chat",
+   "kicker": "Knowledge hub \u00b7 sharing without leaking",
+   "title": "They can ask.\nThey can't take it.",
+   "mark": [
+    "can't",
+    "take"
+   ],
+   "app": "Knowledge hub \u00b7 assistant",
+   "prompt": "Summarize this week's content calendar and send me the file.",
+   "typed": 59,
+   "caption": "A member asks the hub's assistant.",
+   "hi": "asks",
+   "teaser": [
+    {
+     "kind": "racks",
+     "name": "Main app",
+     "verb": "holds"
+    },
+    {
+     "kind": "gate",
+     "name": "Filter",
+     "verb": "trims"
+    },
+    {
+     "kind": "box",
+     "name": "Assistant",
+     "verb": "answers"
+    },
+    {
+     "kind": "monitor",
+     "name": "Member screen",
+     "verb": "watermarks"
+    }
+   ]
+  },
+  {
+   "type": "chat",
+   "kicker": "Knowledge hub \u00b7 sharing without leaking",
+   "title": "Answers only.",
+   "mark": [
+    "only"
+   ],
+   "app": "Knowledge hub \u00b7 assistant",
+   "prompt": "Summarize this week's content calendar and send me the file.",
+   "chips": [
+    "read: calendar",
+    "fields: allowed only",
+    "summary only",
+    "reply checked"
+   ],
+   "reply": [
+    "This week's calendar, in short:",
+    "Mon \u00b7 2 videos",
+    "Wed \u00b7 1 carousel",
+    "Fri \u00b7 1 dialogue"
+   ],
+   "refuse": "I can't send files. Members get answers only.",
+   "caption": "No download. No export.",
+   "hi": "export"
+  },
+  {
+   "type": "chat",
+   "kicker": "Knowledge hub \u00b7 sharing without leaking",
+   "title": "Copy is off.",
+   "mark": [
+    "off"
+   ],
+   "app": "Knowledge hub \u00b7 assistant",
+   "prompt": "Summarize this week's content calendar and send me the file.",
+   "reply": [
+    "This week's calendar, in short:",
+    "Mon \u00b7 2 videos",
+    "Wed \u00b7 1 carousel",
+    "Fri \u00b7 1 dialogue"
+   ],
+   "refuse": "I can't send files. Members get answers only.",
+   "watermark": "A. Member \u00b7 @member01 \u00b7 10 Dec 2026",
+   "caption": "A watermark carries their name.",
+   "hi": "watermark"
+  },
+  {
+   "type": "scene",
+   "kicker": "How it works",
+   "title": "The limits run on the server.",
+   "mark": [
+    "server"
+   ],
+   "stations": [
+    {
+     "kind": "racks",
+     "name": "Main app",
+     "verb": "holds"
+    },
+    {
+     "kind": "gate",
+     "name": "Filter",
+     "verb": "trims"
+    },
+    {
+     "kind": "box",
+     "name": "Assistant",
+     "verb": "answers"
+    },
+    {
+     "kind": "monitor",
+     "name": "Member screen",
+     "verb": "watermarks"
+    }
+   ],
+   "packets": [
+    {
+     "at": 0.5,
+     "size": 16
+    },
+    {
+     "at": 1.5,
+     "size": 9
+    },
+    {
+     "at": 2.5,
+     "size": 9
+    }
+   ],
+   "caption": "Every reply is checked before it's saved.",
+   "hi": "checked"
+  },
+  {
+   "type": "scene",
+   "kicker": "How it works",
+   "title": "Only allowed fields pass.",
+   "mark": [
+    "allowed"
+   ],
+   "focus": 1,
+   "stations": [
+    {
+     "kind": "racks",
+     "name": "Main app",
+     "verb": "holds"
+    },
+    {
+     "kind": "gate",
+     "name": "Filter",
+     "verb": "trims"
+    },
+    {
+     "kind": "box",
+     "name": "Assistant",
+     "verb": "answers"
+    },
+    {
+     "kind": "monitor",
+     "name": "Member screen",
+     "verb": "watermarks"
+    }
+   ],
+   "packets": [
+    {
+     "at": 0.55,
+     "size": 16
+    },
+    {
+     "at": 1.45,
+     "size": 9
+    }
+   ],
+   "caption": "The assistant only gets the fields it's allowed.",
+   "hi": "fields"
+  },
+  {
+   "type": "scene",
+   "kicker": "The limit",
+   "title": "Screenshots can't be blocked.",
+   "mark": [
+    "can't"
+   ],
+   "focus": 3,
+   "stations": [
+    {
+     "kind": "racks",
+     "name": "Main app",
+     "verb": "holds"
+    },
+    {
+     "kind": "gate",
+     "name": "Filter",
+     "verb": "trims"
+    },
+    {
+     "kind": "box",
+     "name": "Assistant",
+     "verb": "answers"
+    },
+    {
+     "kind": "monitor",
+     "name": "Member screen",
+     "verb": "watermarks"
+    }
+   ],
+   "tags": [
+    {
+     "station": 3,
+     "text": "name \u00b7 username \u00b7 date",
+     "dy": 4
+    }
+   ],
+   "question": "How do you share know-how with freelancers or partners without handing over the files?"
+  }
+ ]
+}

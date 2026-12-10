@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn content agent</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ecf1;--card:#fff;--ink:#15171b;--soft:#4a505c;--mute:#5f6673;--line:#d3d7df;--blue:#2f62f0;--dark:#16181d;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;--sans:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:500 15px/1.3 var(--mono);color:var(--soft)}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.label{display:inline-flex;flex-direction:column;border:2.5px solid var(--ink);border-radius:4px;overflow:hidden;background:#fff;vertical-align:top}
+.label b{font:800 13px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px 5px}
+.label i{font:800 18px/1 var(--sans);font-style:normal;background:var(--ink);color:#fff;padding:5px 10px 7px}
+h1{font:700 clamp(34px,4.6vw,56px)/1.06 var(--mono);letter-spacing:-.025em;margin-top:22px}
+h1 span{color:var(--blue);white-space:nowrap}
+.lead{font-size:19px;color:var(--soft);margin-top:20px;max-width:34em}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:28px 0 72px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{border-top:2px solid var(--ink);padding-top:10px}
+.stat b{display:block;font:700 28px/1.1 var(--mono)}
+.stat span{display:block;font-size:14px;color:var(--soft);margin-top:4px;line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);padding:13px 18px;border-radius:6px;border:2.5px solid var(--ink);text-decoration:none;background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+/* post preview */
+.post{background:var(--card);border-radius:14px;box-shadow:0 1px 0 #0000000d,0 24px 48px -24px #1b2a5a40;overflow:hidden;max-width:470px;justify-self:center;width:100%}
+.post-head{display:flex;gap:12px;align-items:center;padding:16px 18px 10px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 19px/1 var(--mono);flex:none}
+.who b{display:block;font-size:15px}.who span{display:block;font-size:13px;color:var(--mute)}
+.post-text{padding:0 18px 12px;font-size:14.5px;line-height:1.45}
+.post-text .more{color:var(--mute)}
+.viewer{position:relative;background:var(--bg);aspect-ratio:4/5;overflow:hidden;touch-action:pan-y;user-select:none}
+.track{display:flex;height:100%;transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.track img{flex:none;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#fffffff2;box-shadow:0 2px 10px #0003;cursor:pointer;display:grid;place-items:center}
+.nav svg{width:18px;height:18px}
+.nav.prev{left:10px}.nav.next{right:10px}
+.nav[disabled]{opacity:0;pointer-events:none}
+.count{position:absolute;top:12px;right:12px;background:#15171bd9;color:#fff;font:600 13px/1 var(--mono);padding:7px 9px;border-radius:5px}
+.dots{display:flex;justify-content:center;gap:7px;padding:12px 0 14px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:#c4c9d3;cursor:pointer;padding:0}
+.dots button[aria-current="true"]{background:var(--ink);width:22px;border-radius:5px}
+.post-foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 18px;font-size:13px;color:var(--mute)}
+/* sections */
+section{padding:76px 0;border-top:2.5px solid var(--ink)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+h2{font:700 clamp(28px,3.3vw,40px)/1.1 var(--mono);letter-spacing:-.02em;margin-top:14px;max-width:26ch}
+.sub{color:var(--soft);max-width:36em;margin-top:12px}
+/* run */
+.run{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:8px;padding:18px 18px 20px;transition:transform .35s,box-shadow .35s,opacity .35s}
+.step .t{font:700 13px/1 var(--mono);color:var(--mute)}
+.step h3{font:800 19px/1.25 var(--sans);margin-top:10px}
+.step p{font-size:15px;color:var(--soft);margin-top:8px}
+.step .out{margin-top:14px;background:var(--dark);color:#e8eaee;border-radius:6px;padding:11px 12px;font:500 13px/1.5 var(--mono)}
+.step .out em{font-style:normal;color:#8fb0ff}
+.step .who-tag{position:absolute;top:-13px;right:14px;background:var(--blue);color:#fff;font:700 12px/1 var(--mono);padding:6px 8px;border-radius:4px}
+.step .who-tag.lead{background:var(--soft)}
+.step.human{background:var(--ink);color:#fff}.step.human p{color:#c9ced8}.step.human .t{color:#9aa1ad}
+.step.human .who-tag{background:#fff;color:var(--ink)}
+.run.playing .step{opacity:.35}
+.run.playing .step.lit{opacity:1;transform:translateY(-4px);box-shadow:0 10px 0 -2px var(--blue)}
+/* spec */
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.spec>div,.hero>*{min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:700 14px/1 var(--mono);padding:8px 10px;border-radius:6px;border:2px solid var(--ink);background:#fff;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.code{background:var(--dark);color:#d9dde5;border-radius:10px;padding:18px 20px;font:500 13.5px/1.6 var(--mono);overflow:auto;max-height:560px;white-space:pre}
+.code .k{color:#8fb0ff}.code .s{color:#b9e5c3}.code .n{color:#f3c98b}
+.slide-out{background:#fff;border-radius:12px;padding:12px;box-shadow:0 24px 48px -28px #1b2a5a50}
+.slide-out img{display:block;width:100%;height:auto;border-radius:6px}
+.arrow{font:700 14px/1.4 var(--mono);color:var(--mute);margin:10px 2px 0}
+/* review */
+.board{background:#fff;border:2.5px solid var(--ink);border-radius:10px;overflow-x:auto}
+.board table{width:100%;border-collapse:collapse}
+.board th,.board td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+.board thead th{font:700 13px/1.2 var(--mono);color:var(--mute);background:#f6f7f9}
+.board tbody tr:last-child td{border-bottom:0}
+.verdict{display:inline-block;font:800 13px/1 var(--mono);padding:6px 8px;border-radius:4px;background:var(--ink);color:#fff}
+.verdict.pass{background:var(--blue)}
+.cell{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:8px;background:#e6e9ee;border-radius:5px;overflow:hidden;min-width:40px}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:5px;transition:width .9s cubic-bezier(.32,.72,0,1)}
+.bar i.ok{background:var(--blue)}
+.score{font:700 14px/1 var(--mono);width:30px}
+.caught{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+.fix{background:#fff;border-radius:10px;padding:18px 20px;border:1px solid var(--line)}
+.fix .by{font:700 12px/1 var(--mono);color:var(--blue)}
+.fix h3{font:800 17px/1.3 var(--sans);margin-top:8px}
+.ba{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:12px;font-size:15px}
+.ba b{font:700 12px/1.9 var(--mono);color:var(--mute)}
+.ba s{color:#8a3b3b;text-decoration-thickness:1.5px}
+.ba span{font-weight:600}
+.why{font-size:14px;color:var(--soft);margin-top:10px}
+/* guards + lessons */
+.guards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.guard .label{width:100%}
+.guard p{font-size:15px;color:var(--soft);margin-top:12px}
+.lessons{list-style:none;counter-reset:l;background:#fff;border-radius:10px;border:2.5px solid var(--ink)}
+.lessons li{counter-increment:l;display:grid;grid-template-columns:44px 1fr;gap:6px;padding:15px 18px;border-bottom:1px solid var(--line);font-size:15.5px}
+.lessons li:last-child{border-bottom:0}
+.lessons li::before{content:counter(l,decimal-leading-zero);font:700 14px/1.6 var(--mono);color:var(--blue)}
+footer{border-top:2.5px solid var(--ink);padding:28px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:40px}
+  .run{grid-template-columns:repeat(2,1fr)}
+  .spec{grid-template-columns:minmax(0,1fr)}
+  .guards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .top{font-size:13px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .run,.caught,.guards{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .board th,.board td{padding:10px 10px;font-size:14px}
+  #replay{display:none}
+  .bar{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="https://chunandika90.github.io/">Andika</a>
+    <a href="../../index.html">Agentic engineering playbook / 06</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="label"><b>Scheduled task</b><i>weekdays 06:00</i></span>
+      <h1>Agents plan and review my LinkedIn post. <span>I press Post.</span></h1>
+      <p class="lead">Every weekday at 06:00 a scheduled Claude Code session builds that day's carousel, caption and source table and sends it through two reviewers and a creative director before I see it. Below is the 10 Dec 2026 pilot, which the lead session ran by hand: the draft, its spec, and the three review rounds it took to pass.</p>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>agents on the 10 Dec draft</span></div>
+        <div class="stat"><b>25</b><span>source rows behind one post</span></div>
+        <div class="stat"><b>3</b><span>review rounds to PASS</span></div>
+        <div class="stat"><b>8</b><span>lessons added after the first run</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#run">See one run</a>
+        <a class="btn ghost" href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/06-linkedin-content-agent">Read the write-up</a>
+      </div>
+    </div>
+
+    <article class="post" aria-label="Preview of the 10 Dec post">
+      <div class="post-head"><div class="avatar" aria-hidden="true">A</div><div class="who"><b>Andika</b><span>IT &amp; Product Manager · Jakarta</span></div></div>
+      <p class="post-text">The content team I build for works with freelancers and members outside the core team. They need to know how things are done, and they don't need the files. <span class="more">…more</span></p>
+      <div class="viewer" id="viewer" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Carousel, use left and right arrow keys">
+        <div class="track" id="track"></div>
+        <span class="count" id="count">1 / 6</span>
+        <button class="nav prev" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="nav next" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="dots" id="dots" aria-label="Slides"></div>
+      <div class="post-foot"><span>Draft, not posted from here</span><span>PDF carousel · 6 pages</span></div>
+    </article>
+  </div>
+</div>
+
+<section id="run">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label"><b>One run</b><i>step by step</i></span><h2>From a calendar row to a draft I can upload</h2><p class="sub">Each agent has a written role and one job in the run. Blue tags are agents, grey is the lead session, and the black card is the only step that needs me.</p></div>
+      <button class="btn ghost" id="replay" type="button">Play the run</button>
+    </div>
+    <div class="run" id="steps">
+      <div class="step"><span class="t">06:00</span><h3>Guard</h3><p>Does today's draft already have a spec? If yes, report the path and stop.</p><div class="out">2026-12-10: <em>old-style draft</em> → rebuild slides</div></div>
+      <div class="step"><span class="who-tag">content-social</span><span class="t">step 2</span><h3>Format and trends</h3><p>Sets the slide format and checks the last 7 days of release notes, keeping only trends that tie to a file or decision in my projects. The 10 Dec post used no trend.</p><div class="out">format: <em>5–6 slides</em>, hook ≤ 8 words,<br>one idea per slide</div></div>
+      <div class="step"><span class="t">step 3</span><h3>Facts with sources</h3><p>Reads the project files named in the calendar row, read-only, and writes a source table before any slide exists.</p><div class="out">sources.md: <em>25 rows</em>, a source for each</div></div>
+      <div class="step"><span class="who-tag">content-creative-director</span><span class="t">step 4</span><h3>Frame list</h3><p>Exact words on every slide, the one word to highlight, the hook, and three reasons it would send the work back.</p><div class="out">hook: <em>"They can ask.<br>They can't take it."</em></div></div>
+      <div class="step"><span class="t">step 5</span><h3>Spec to slides</h3><p>The frame list becomes carousel.json; a Node script draws the slides, headless Chrome renders PNG and PDF.</p><div class="out">carousel.json → <em>6 PNG + 1 PDF</em></div></div>
+      <div class="step"><span class="who-tag lead">lead session</span><span class="t">step 6</span><h3>Caption and thread</h3><p>English first, Indonesian below, one question to readers at the end; a 4-post version for Threads. On 10 Dec the lead session wrote them; the writer agent takes over in the scheduled runs.</p><div class="out">caption: <em>277 words</em> EN · thread: 4 posts</div></div>
+      <div class="step"><span class="who-tag">reviewer + finishing-check</span><span class="t">step 7</span><h3>Cross-review</h3><p>Facts against sources and masking, in parallel with an AI-slop and UI score at phone width. Then the creative director's final check.</p><div class="out">round 1 <em>FIX</em> · round 2 <em>FIX</em> · round 3 <em>PASS</em></div></div>
+      <div class="step"><span class="t">step 8</span><h3>Lessons</h3><p>What the reviewers caught goes into playbook.md, and the next run reads it first.</p><div class="out">playbook.md: <em>+8 lessons</em></div></div>
+      <div class="step human"><span class="who-tag">me</span><span class="t">before 08:00</span><h3>I check and press Post</h3><p>A local page shows the caption and slides with a confirm screen. Nothing goes out until I press the button.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="label"><b>Spec in</b><i>slides out</i></span><h2>Slides are code, so a fix is an edit</h2><p class="sub">Pick a frame: left is what the creative director's list became, right is what the builder drew from it.</p></div></div>
+    <div class="spec">
+      <div>
+        <div class="tabs" id="tabs" role="group" aria-label="Frames"></div>
+        <pre class="code" id="code" aria-live="polite"></pre>
+      </div>
+      <div><div class="slide-out"><img id="specimg" src="../examples/slides/slide-1.png" alt="Rendered slide 1" width="1200" height="1500"></div><p class="arrow" id="arrow">frame 1 · chat with a small scene below</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="label"><b>Review loop</b><i>FIX → PASS</i></span><h2>Three rounds before I saw it</h2><p class="sub">finishing-check scores each area out of 5 at phone width. A draft passes only when every area is 4 or more.</p></div></div>
+    <div class="board">
+      <table>
+        <thead><tr><th>Area</th><th>Round 1 <span class="verdict">FIX</span></th><th class="hide-s">Round 2 <span class="verdict">FIX</span></th><th>Round 3 <span class="verdict pass">PASS</span></th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+    </div>
+    <div class="caught">
+      <div class="fix"><span class="by">content-reviewer</span><h3>A number on the wrong component</h3><div class="ba"><b>before</b><s>chip: "max 50 items"</s><b>after</b><span>chip: "summary only"</span></div><p class="why">The 50 caps the pages members browse, not the assistant. The chip made it look like the assistant's limit.</p></div>
+      <div class="fix"><span class="by">content-reviewer</span><h3>A claim stronger than the source</h3><div class="ba"><b>before</b><s>"The server holds the rules."</s><b>after</b><span>"The limits run on the server."</span></div><p class="why">Some rules live only in the prompt. The API doc supports the narrower line.</p></div>
+      <div class="fix"><span class="by">finishing-check</span><h3>Text too small on a phone</h3><div class="ba"><b>before</b><s>footer 16 px, chips 24 px</s><b>after</b><span>footer 24 px, chips 34 px</span></div><p class="why">A 1200 px slide shows at 390–540 px in the feed. The footer rendered at about 5 px.</p></div>
+      <div class="fix"><span class="by">content-creative-director</span><h3>A hook split in the wrong place</h3><div class="ba"><b>before</b><s>"They can ask. They / can't take it."</s><b>after</b><span>"They can ask. / They can't take it."</span></div><p class="why">The contrast is the hook, so each half gets its own line.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="guards">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="label"><b>Guards</b><i>always</i></span><h2>Rules every run follows</h2></div></div>
+    <div class="guards">
+      <div class="guard"><span class="label"><b>LinkedIn</b><i>no posting</i></span><p>No sign-in, no posting. A local page with a confirm screen does the upload, and I press the button.</p></div>
+      <div class="guard"><span class="label"><b>Numbers</b><i>sourced</i></span><p>Every number on a slide or in the caption has a row with its source. Sample chats and accounts are labelled as samples.</p></div>
+      <div class="guard"><span class="label"><b>Names</b><i>masked</i></span><p>Brand, client and people names, domains, keys and internal limit numbers are grepped out before the draft is done.</p></div>
+      <div class="guard"><span class="label"><b>Images</b><i>drawn in code</i></span><p>No paid AI renders, no copyrighted characters or logos. A Node script draws every scene.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="label"><b>Playbook</b><i>grows</i></span><h2>What the next run already knows</h2><p class="sub">The lessons file after the first run, translated. Lines are only added, never deleted.</p></div></div>
+    <ol class="lessons">
+      <li>The poster posts only the English part plus the hashtag line, so the 3,000-character limit applies to that part.</li>
+      <li>Text on the slides follows the same rule as the caption: every number has a row in the source table.</li>
+      <li>Slide 1 must work in the feed without a swipe: at most 8 words, one clear conflict.</li>
+      <li>A chip or label belongs to the component that owns the number. Check which one before drawing it.</li>
+      <li>Avoid "the server holds the rules" when some rules live only in the prompt.</li>
+      <li>Smallest text on a slide is 24 px; labels 30 px; chips 34 px. Box one word in the caption strip and leave the rest dark.</li>
+      <li>Consecutive chat slides start at the same height, and the typing cursor shows only while the message is still being typed.</li>
+      <li>The hashtag line at the bottom is posted too. A reviewer said otherwise, and the poster's README settled it.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>Andika · IT &amp; Product Manager · Jakarta</span>
+    <nav><a href="../../index.html">All works</a><a href="https://github.com/chunandika90/agentic-engineering-playbook/tree/main/06-linkedin-content-agent">Write-up</a><a href="https://chunandika90.github.io/">Home</a></nav>
+  </footer>
+</div>
+
+<script>
+const SLIDES = [1, 2, 3, 4, 5, 6].map((n) => `../examples/slides/slide-${n}.png`);
+const ALT = [
+  "Slide 1: They can ask. They can't take it. A member types a request for a file into the hub assistant.",
+  "Slide 2: Answers only. Tool-call chips and a short reply that refuses to send files.",
+  "Slide 3: Copy is off. A watermark with the member's name covers the reply.",
+  "Slide 4: The limits run on the server. Isometric scene: main app, filter, assistant, member screen.",
+  "Slide 5: Only allowed fields pass. Close-up of the filter gate.",
+  "Slide 6: Screenshots can't be blocked. Close-up of the member screen with a watermark, and a question to readers.",
+];
+const track = document.getElementById("track"), dots = document.getElementById("dots"), count = document.getElementById("count");
+const prev = document.getElementById("prev"), next = document.getElementById("next"), viewer = document.getElementById("viewer");
+let at = 0;
+SLIDES.forEach((src, i) => {
+  const img = new Image(); img.src = src; img.alt = ALT[i]; img.width = 1200; img.height = 1500; if (i) img.loading = "lazy"; track.append(img);
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Slide ${i + 1}`); b.onclick = () => go(i); dots.append(b);
+});
+function go(i) {
+  at = Math.max(0, Math.min(SLIDES.length - 1, i));
+  track.style.transform = `translateX(${-at * 100}%)`;
+  count.textContent = `${at + 1} / ${SLIDES.length}`;
+  [...dots.children].forEach((d, j) => d.setAttribute("aria-current", j === at ? "true" : "false"));
+  prev.disabled = at === 0; next.disabled = at === SLIDES.length - 1;
+}
+prev.onclick = () => go(at - 1); next.onclick = () => go(at + 1);
+viewer.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { go(at + 1); e.preventDefault(); } if (e.key === "ArrowLeft") { go(at - 1); e.preventDefault(); } });
+let x0 = null;
+viewer.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+viewer.addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1)); x0 = null; });
+go(0);
+
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const steps = [...document.querySelectorAll(".step")], run = document.getElementById("steps");
+if (still) document.getElementById("replay").hidden = true;
+let timer = 0;
+document.getElementById("replay").onclick = () => {
+  clearInterval(timer); steps.forEach((s) => s.classList.remove("lit"));
+  if (still) return;
+  run.classList.add("playing"); let i = 0;
+  timer = setInterval(() => { steps.forEach((s) => s.classList.remove("lit")); if (i >= steps.length) { clearInterval(timer); run.classList.remove("playing"); return; } steps[i].classList.add("lit"); i++; }, 650);
+};
+
+const FRAMES = [{"type": "chat", "kicker": "Knowledge hub · sharing without leaking", "title": "They can ask.\nThey can't take it.", "mark": ["can't", "take"], "app": "Knowledge hub · assistant", "prompt": "Summarize this week's content calendar and send me the file.", "typed": 59, "caption": "A member asks the hub's assistant.", "hi": "asks", "teaser": [{"kind": "racks", "name": "Main app", "verb": "holds"}, {"kind": "gate", "name": "Filter", "verb": "trims"}, {"kind": "box", "name": "Assistant", "verb": "answers"}, {"kind": "monitor", "name": "Member screen", "verb": "watermarks"}]}, {"type": "chat", "kicker": "Knowledge hub · sharing without leaking", "title": "Answers only.", "mark": ["only"], "app": "Knowledge hub · assistant", "prompt": "Summarize this week's content calendar and send me the file.", "chips": ["read: calendar", "fields: allowed only", "summary only", "reply checked"], "reply": ["This week's calendar, in short:", "Mon · 2 videos", "Wed · 1 carousel", "Fri · 1 dialogue"], "refuse": "I can't send files. Members get answers only.", "caption": "No download. No export.", "hi": "export"}, {"type": "chat", "kicker": "Knowledge hub · sharing without leaking", "title": "Copy is off.", "mark": ["off"], "app": "Knowledge hub · assistant", "prompt": "Summarize this week's content calendar and send me the file.", "reply": ["This week's calendar, in short:", "Mon · 2 videos", "Wed · 1 carousel", "Fri · 1 dialogue"], "refuse": "I can't send files. Members get answers only.", "watermark": "A. Member · @member01 · 10 Dec 2026", "caption": "A watermark carries their name.", "hi": "watermark"}, {"type": "scene", "kicker": "How it works", "title": "The limits run on the server.", "mark": ["server"], "stations": [{"kind": "racks", "name": "Main app", "verb": "holds"}, {"kind": "gate", "name": "Filter", "verb": "trims"}, {"kind": "box", "name": "Assistant", "verb": "answers"}, {"kind": "monitor", "name": "Member screen", "verb": "watermarks"}], "packets": [{"at": 0.5, "size": 16}, {"at": 1.5, "size": 9}, {"at": 2.5, "size": 9}], "caption": "Every reply is checked before it's saved.", "hi": "checked"}, {"type": "scene", "kicker": "How it works", "title": "Only allowed fields pass.", "mark": ["allowed"], "focus": 1, "stations": [{"kind": "racks", "name": "Main app", "verb": "holds"}, {"kind": "gate", "name": "Filter", "verb": "trims"}, {"kind": "box", "name": "Assistant", "verb": "answers"}, {"kind": "monitor", "name": "Member screen", "verb": "watermarks"}], "packets": [{"at": 0.55, "size": 16}, {"at": 1.45, "size": 9}], "caption": "The assistant only gets the fields it's allowed.", "hi": "fields"}, {"type": "scene", "kicker": "The limit", "title": "Screenshots can't be blocked.", "mark": ["can't"], "focus": 3, "stations": [{"kind": "racks", "name": "Main app", "verb": "holds"}, {"kind": "gate", "name": "Filter", "verb": "trims"}, {"kind": "box", "name": "Assistant", "verb": "answers"}, {"kind": "monitor", "name": "Member screen", "verb": "watermarks"}], "tags": [{"station": 3, "text": "name · username · date", "dy": 4}], "question": "How do you share know-how with freelancers or partners without handing over the files?"}];
+const NOTES = ["frame 1 · chat with a small scene below", "frame 2 · tool-call chips and the reply", "frame 3 · watermark over the reply", "frame 4 · isometric scene with label cards", "frame 5 · close-up on one station", "frame 6 · close-up and the question to readers"];
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const paint = (json) => esc(json).replace(/("[^"]+")(\s*:)/g, '<span class="k">$1</span>$2').replace(/:\s*("[^"]*")/g, ': <span class="s">$1</span>').replace(/:\s*(\d+(\.\d+)?)/g, ': <span class="n">$1</span>');
+const tabs = document.getElementById("tabs"), code = document.getElementById("code"), specimg = document.getElementById("specimg"), arrow = document.getElementById("arrow");
+FRAMES.forEach((f, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-controls", "code"); b.textContent = `frame ${i + 1}`; b.onclick = () => show(i); tabs.append(b); });
+function show(i) {
+  [...tabs.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false"));
+  code.innerHTML = paint(JSON.stringify(FRAMES[i], null, 2));
+  specimg.src = SLIDES[i]; specimg.alt = ALT[i]; arrow.textContent = NOTES[i];
+}
+show(0);
+
+const AREAS = [["Slide 1 as a hook", 3, 4, 5], ["Hierarchy", 4, 4, 4], ["Smallest text at phone width", 2, 4, 4], ["Spacing and empty areas", 3, 3, 4], ["Consistency across slides", 3, 4, 4], ["Isometric objects read as real", 4, 4, 4], ["Copy", 3, 5, 5], ["Contrast", 3, 4, 4]];
+const tbody = document.getElementById("scores");
+tbody.innerHTML = AREAS.map(([name, ...s]) => `<tr><td>${name}</td>${s.map((v, j) => `<td${j === 1 ? ' class="hide-s"' : ""}><div class="cell"><span class="score">${v}/5</span><span class="bar"><i class="${v >= 4 ? "ok" : ""}" data-w="${v * 20}" style="width:${still ? v * 20 : 0}%"></i></span></div></td>`).join("")}</tr>`).join("");
+const bars = [...tbody.querySelectorAll(".bar i")];
+new IntersectionObserver((entries, obs) => { if (entries.some((e) => e.isIntersecting)) { bars.forEach((b) => (b.style.width = b.dataset.w + "%")); obs.disconnect(); } }, { threshold: 0.3 }).observe(tbody);
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@ Claude Code scheduled tasks (cron-style) that start an agent session with a writ
 
 | Task | Schedule | Job | Writes |
 |---|---|---|---|
-| Daily LinkedIn draft | Mon–Fri 07:00 WIB, ready by 08:00 | Builds today's post from a 30-post content plan: slides rendered to PNG/PDF, bilingual caption, short thread version, a source table for every claim | A draft folder. I upload myself |
+| Daily LinkedIn draft | Mon–Fri 06:00 WIB, ready by 08:00 | Builds today's post from a 30-post content plan: carousel rendered to PNG/PDF, bilingual caption, short thread version, a source table for every claim, then an agent review loop. Full write-up: [06](../06-linkedin-content-agent/) | A draft folder. I upload myself |
 | Weekly vendor price check | Mondays 10:00 WIB | Compares the app's model price catalog with the AI provider's public price pages | A report; if prices differ, a catalog update script on its own branch for the lead to ship |
 | Nightly test confirmation | Daily 23:00 WIB | Shows me the open end-to-end test backlog and runs only the rows I confirm, on local servers | Pass/fail per row, sent to the lead session |
 | One-shot safety switch | Once, at a set time | If a hotfix is not live by 22:25, switch the research pipeline off before its 23:00 run. Prepared and approved; turned off before its time because the hotfix shipped | A backup of the setting, a note in the deploy log, one line to the lead |

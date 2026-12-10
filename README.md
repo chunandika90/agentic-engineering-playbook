@@ -18,6 +18,7 @@ Live page: https://chunandika90.github.io/agentic-engineering-playbook/ ([`index
 | 3 | [Release pipeline and rollback](03-release-pipeline/) | Stale-branch check, release script that never deploys, quiet-time check, rollback points | [Request board](demo/index.html#board) |
 | 4 | [Content research pipeline](04-content-research-pipeline/) | Nightly agents, Batch API cards, daily ideas under hard caps | [Research budget](demo/index.html#budget) |
 | 5 | [Scheduled agent tasks](05-scheduled-automations/) | Daily draft, weekly price check, nightly test confirmation, one-shot safety switch | – |
+| 6 | [LinkedIn content agent](06-linkedin-content-agent/) | A weekday carousel drafted from a spec, cross-reviewed by agents until it passes; I press Post | [Run, spec and review rounds](06-linkedin-content-agent/demo/index.html) |
 
 ## The short version
 
